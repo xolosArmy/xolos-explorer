@@ -3,6 +3,78 @@ const LINAJE_META_VERSION = '2026-03-27';
 // Metadata editorial local para enriquecer fichas narrativas.
 // Fuente de verdad on-chain: el OP_RETURN siempre manda.
 export const LINAJE_EDITORIAL_META = Object.freeze({
+  'monet-ramirez': {
+    slug: 'monet-ramirez',
+    txid: 'c62655ed5b818d71b62b7744b1ff88d9b75f1b2d106aa1da489cb27f4a0cb646',
+    tokenId: 'c62655ed5b818d71b62b7744b1ff88d9b75f1b2d106aa1da489cb27f4a0cb646',
+    title: 'Monet Ramírez',
+    nombreCompleto: 'Monet Ramírez',
+    afijo: 'Ramírez',
+    sexo: 'Hembra',
+    color: 'Negro',
+    variedad: 'Con pelo',
+    etapa: 'adulto',
+    fechaNacimiento: '2022-04-26',
+    lugarNacimiento: 'Ciudad de México',
+    criador: 'Xolos Ramírez',
+    padre: '40a8d3b6cf35dc3d8db8e0d70f57f45ae158659de9364d5c591b55dfe555ba70', // VOVID CALIENTE
+    madre: '70a3b2dbfcf0c4891a5c27a83b1b52cb0a920f10a1720c506ff1849ed2e9bfa4', // FRIDA RAMIREZ
+    nftLinaje: 'XOLOSNFT',
+    image: 'ipfs://QmXEhyN54yTQjZpaNfkvMWYXUzKnn23VajS6n67F8kPU6e',
+    narrative: 'Monet es hija de Frida Ramírez y Vovid Caliente. Es la madre de Tlatoani Ramírez.',
+    tags: ['linaje', 'monet', 'con-pelo', 'xoloitzcuintle', 'ramirez', 'hembra', 'negro', 'adulto', 'on-chain'],
+  },
+  'yaqui-ramirez': {
+    slug: 'yaqui-ramirez',
+    txid: 'cc622b59410b36530ff6e5c6764ebf7a9670a113b27999369c1c0db9b9e1104f',
+    tokenId: 'cc622b59410b36530ff6e5c6764ebf7a9670a113b27999369c1c0db9b9e1104f',
+    title: 'Yaqui Ramírez',
+    nombreCompleto: 'QAQUI (RAMIREZ/RAMIREZ) MEX. FCI.',
+    afijo: 'Ramírez',
+    sexo: 'Macho',
+    color: 'Negro',
+    variedad: 'Sin pelo',
+    talla: 'Estándar',
+    etapa: 'adulto',
+    fechaNacimiento: '2023-06-07',
+    lugarNacimiento: 'Ciudad de México',
+    criador: 'Xolos Ramírez',
+    padre: '44b35bf6dfb472b982bf6964f9eeb6783b5eea5ab71e7adb84246b61ff4371f5', // JICAMO LOPEZ
+    madre: '4df6ec8a9c51578d79b8b43886cec0930520a0179748f055da52cad0fdd75434', // TABASQUEÑA ALATORRE
+    microchip: '939000002700588',
+    registroFCM: 'FCMA5764-C',
+    nftLinaje: 'XOLOSNFT',
+    image: 'ipfs://QmYppiaq4knvZ1A7UFS1bQZf8YnDSMvVnpDMmBYcxKpA8Y',
+    narrative: 'Yaqui figura como Qaqui en su pedigrí de la FCM. Es un xoloitzcuintle de talla estándar, hijo de Jicamo López y Tabasqueña Alatorre y padre de Tlatoani Ramírez.',
+    tags: ['linaje', 'yaqui', 'sin-pelo', 'xoloitzcuintle', 'ramirez', 'macho', 'negro', 'adulto', 'on-chain'],
+  },
+  'tlatoani-ramirez': {
+    slug: 'tlatoani-ramirez',
+    txid: '66bab118fd5047f392454af318b0b6da83b5e938b77b3f061831b2762466ceb8',
+    tokenId: '66bab118fd5047f392454af318b0b6da83b5e938b77b3f061831b2762466ceb8',
+    title: 'Tlatoani Ramírez',
+    nombreCompleto: 'Tlatoani Ramírez',
+    afijo: 'Ramírez',
+    sexo: 'Macho',
+    color: 'Negro',
+    variedad: 'Sin pelo',
+    talla: 'Intermedia',
+    etapa: 'joven',
+    fechaNacimiento: '2026-10-13',
+    lugarNacimiento: 'Ciudad de México',
+    criador: 'Xolos Ramírez',
+    padre: 'cc622b59410b36530ff6e5c6764ebf7a9670a113b27999369c1c0db9b9e1104f', // YAQUI RAMIREZ
+    madre: 'c62655ed5b818d71b62b7744b1ff88d9b75f1b2d106aa1da489cb27f4a0cb646', // MONET RAMIREZ
+    microchip: '900255002789424',
+    nftLinaje: 'XOLOSNFT',
+    image: 'ipfs://QmbwrmkH3bJAEgnSMbh9qGfuhNxzqqp6ksT8vywkSGvnfx',
+    narrative: 'Tlatoani es un xoloitzcuintle de talla intermedia, hijo de Monet Ramírez y Yaqui Ramírez. Sus abuelos maternos son Frida Ramírez y Vovid Caliente. Sus abuelos paternos son Tabasqueña Alatorre y Jicamo López.',
+    links: [
+      { label: 'Tonalli Memo del NFT de linaje', href: '/tx/56dfeb1fb037adee49ec795198667d0b86edfdc5ee8983a90c84e5c327df161c' },
+      { label: 'Tonalli Memo del microchip', href: '/tx/2f3d0aed9afec4bc87d53ba92b0eaa19bff676bd8262493f13eca5c277d8be9c' },
+    ],
+    tags: ['linaje', 'tlatoani', 'sin-pelo', 'xoloitzcuintle', 'ramirez', 'macho', 'negro', 'joven', 'on-chain'],
+  },
                 'xochitl-ramirez': {
     slug: 'xochitl-ramirez',
     txid: 'a58412e07a6c793679bdb85b62809458ad6af274a5cc145654e724e149d891fa',
@@ -759,8 +831,8 @@ export const LINAJE_EDITORIAL_META = Object.freeze({
     ],
     nota: '	"Registro on-chain de Durango Ramirez dentro del Archivo del Linaje Vivo."'
   },
-          'tabasqueña-alatorre': {
-    slug: 'tabasqueña-alatorre',
+          'tabasquena-alatorre': {
+    slug: 'tabasquena-alatorre',
     txid: '4df6ec8a9c51578d79b8b43886cec0930520a0179748f055da52cad0fdd75434',
     tokenId: '4df6ec8a9c51578d79b8b43886cec0930520a0179748f055da52cad0fdd75434',
     title: 'Tabasqueña Alatorre',
@@ -1875,7 +1947,7 @@ export const LINAJE_EDITORIAL_META = Object.freeze({
 
 function normalizeKey(value) {
   if (!value || typeof value !== 'string') return '';
-  return value.trim().toLowerCase();
+  return value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 function isHex64(value) {
