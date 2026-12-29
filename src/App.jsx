@@ -926,9 +926,12 @@ function SectionTitle({ children }) {
   return <h2 style={{ marginTop: '28px', marginBottom: '12px' }}>{children}</h2>;
 }
 
-function formatFamilyDisplayValue(value) {
+function renderFamilyReference(value) {
   if (!hasRenderableMetadataValue(value)) return '—';
   const target = resolveFamilyReference(value);
+  if (target.txid && findLinajeTxidBySlug(target.slug) === target.txid) {
+    return <Link to={target.lineageHref} style={{ color: '#7dffe4' }}>{target.title}</Link>;
+  }
   if (target?.resolved && target?.title) return target.title;
   return value;
 }
@@ -965,6 +968,11 @@ function LinajeCard({
   const detailPath = resolvedSlug ? `/linaje/${resolvedSlug}` : (resolvedTxid ? `/linaje/${resolvedTxid}` : '');
   const localIndexTxid = indexedTxid || (resolvedSlug ? findLinajeTxidBySlug(resolvedSlug) : '');
   const hasIndexedSlug = isHex64(localIndexTxid);
+  const descendants = React.useMemo(() => (
+    !showDetailLink && hasIndexedSlug
+      ? collectDirectDescendants({ tokenId: localIndexTxid, slug: resolvedSlug, title: displayName })
+      : []
+  ), [showDetailLink, hasIndexedSlug, localIndexTxid, resolvedSlug, displayName]);
   const ficha = {
     nombreCompleto: localMeta?.nombreCompleto || parsed?.NOMBRE || '—',
     afijo: localMeta?.afijo || '—',
@@ -974,8 +982,8 @@ function LinajeCard({
     lugarNacimiento: localMeta?.lugarNacimiento || parsed?.LUGAR || '—',
     fechaNacimiento: localMeta?.fechaNacimiento || parsed?.NAC || '—',
     criador: localMeta?.criador || '—',
-    padre: formatFamilyDisplayValue(localMeta?.padre),
-    madre: formatFamilyDisplayValue(localMeta?.madre),
+    padre: renderFamilyReference(localMeta?.padre),
+    madre: renderFamilyReference(localMeta?.madre),
     camada: localMeta?.camada || '—',
     microchip: localMeta?.microchip || '—',
     registroFCM: localMeta?.registroFCM || '—',
@@ -1046,7 +1054,7 @@ function LinajeCard({
             alt={imageAlt}
             loading="lazy"
             decoding="async"
-            style={{ width: '100%', height: '100%', maxHeight: '320px', objectFit: 'cover', display: 'block' }}
+            style={{ width: '100%', height: '320px', objectFit: 'contain', display: 'block' }}
             onError={() => setImageFailed(true)}
           />
         ) : (
@@ -1084,6 +1092,12 @@ function LinajeCard({
           <div style={{ color: '#8ff7ff', fontSize: '0.85rem' }}>Variedad</div>
           <strong>{ficha.variedad}</strong>
         </Box>
+        {localMeta?.talla && (
+          <Box style={{ background: 'rgba(1, 34, 40, 0.55)', borderColor: '#1c515b', padding: '10px' }}>
+            <div style={{ color: '#8ff7ff', fontSize: '0.85rem' }}>Talla</div>
+            <strong>{localMeta.talla}</strong>
+          </Box>
+        )}
         <Box style={{ background: 'rgba(1, 34, 40, 0.55)', borderColor: '#1c515b', padding: '10px' }}>
           <div style={{ color: '#8ff7ff', fontSize: '0.85rem' }}>Fecha de nacimiento</div>
           <strong>{ficha.fechaNacimiento}</strong>
@@ -1132,9 +1146,27 @@ function LinajeCard({
         </Box>
         <Box style={{ background: 'rgba(1, 34, 40, 0.55)', borderColor: '#1c515b', padding: '10px' }}>
           <div style={{ color: '#8ff7ff', fontSize: '0.85rem' }}>NFT linaje</div>
-          <strong>{ficha.nftLinaje}</strong>
+          <strong>{localMeta?.nftLinaje && isHex64(localMeta.tokenId)
+            ? <TokenLink tokenId={localMeta.tokenId}>{ficha.nftLinaje}</TokenLink>
+            : ficha.nftLinaje}</strong>
         </Box>
       </div>
+
+      {descendants.length > 0 && (
+        <div style={{ marginTop: '12px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          <strong>Descendencia</strong>
+          {descendants.map((child) => (
+            <Link key={child.lineageHref} to={child.lineageHref} style={{ color: '#7dffe4' }}>
+              {child.title}
+            </Link>
+          ))}
+        </div>
+      )}
+      {isHex64(localMeta?.tokenId) && (
+        <div style={{ marginTop: '12px' }}>
+          <Link to={`/arbol/${localMeta.tokenId}`} style={{ color: '#7dffe4' }}>Ver árbol de linaje</Link>
+        </div>
+      )}
 
       <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid #17444d' }}>
         {resolvedSlug && (
@@ -1291,7 +1323,7 @@ function LinajeGalleryCard({ record }) {
             alt={imageAlt}
             loading="lazy"
             decoding="async"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            style={{ width: '100%', height: '140px', objectFit: 'contain', display: 'block' }}
             onError={() => setImageFailed(true)}
           />
         ) : (
@@ -1368,7 +1400,7 @@ function LinajeGalleryCard({ record }) {
           <strong>TX:</strong> {tx?.txid ? shortHex(tx.txid, 12, 10) : 'Archivo local'}
         </div>
         <div style={{ marginTop: '4px', color: '#8ff7ff', fontSize: '0.8rem' }}>
-          <strong>Bloque:</strong> {tx?.block?.height !== undefined ? tx.block.height : 'Mempool'}
+          <strong>Bloque:</strong> {tx?.block?.height ?? (record.sourceKind === 'local' ? 'Archivo local' : 'Mempool')}
         </div>
 
         <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap' }}>

@@ -33,7 +33,7 @@ export const LINAJE_SLUG_INDEX = Object.freeze({
   'romeo-ramirez': '4b9680a440279a54211305b142105142c7e57fc9fc586e666a679a903dac1107',
   'vovid-caliente': '40a8d3b6cf35dc3d8db8e0d70f57f45ae158659de9364d5c591b55dfe555ba70',
   'ehecatl-ramirez': '2ab5d1890eec894ed87b00f02721ce57dc36f681e96f9125a84a7e3936e25c4e',
-  'tabasqueña-alatorre': '4df6ec8a9c51578d79b8b43886cec0930520a0179748f055da52cad0fdd75434',
+  'tabasquena-alatorre': '4df6ec8a9c51578d79b8b43886cec0930520a0179748f055da52cad0fdd75434',
   'durango-ramirez': '02c571ffefef3a28ad07d3afe20e07ba059f78c9f4807f27e5cc12dc4654af41',
   'altar-alvarado': '83e5e796338d8caf7dc57db01e530b3222cb0cb73641a448e6a896e05f6974b7',
   'anahuac-ramirez': 'e46491551765133ad49efd1b71f5b47e9ca65fecd90a55c02dfb22da726ee558',
@@ -57,12 +57,15 @@ export const LINAJE_SLUG_INDEX = Object.freeze({
    'aruma-ramirez': '8f9d0638a8c0d4df260a0d89617287f2df258c4e215ed9a7cb471c91e5013d75',
    'tula-ramirez': 'c6d67d82b53c2d94751ee3aaf487fdcdac2c945319f65b435fc29b198d3e8e95',
    'xilonen-ramirez': 'ed4124cb645395306234e3625f02c580e768eabfe4444cf148bd455f929f5cb1',
-   'xochitl-ramirez': 'a58412e07a6c793679bdb85b62809458ad6af274a5cc145654e724e149d891fa'
+   'xochitl-ramirez': 'a58412e07a6c793679bdb85b62809458ad6af274a5cc145654e724e149d891fa',
+   'yaqui-ramirez': 'cc622b59410b36530ff6e5c6764ebf7a9670a113b27999369c1c0db9b9e1104f',
+   'monet-ramirez': 'c62655ed5b818d71b62b7744b1ff88d9b75f1b2d106aa1da489cb27f4a0cb646',
+   'tlatoani-ramirez': '66bab118fd5047f392454af318b0b6da83b5e938b77b3f061831b2762466ceb8'
 });
 
 function normalizeSlugKey(slug) {
   if (!slug || typeof slug !== 'string') return '';
-  return slug.trim().toLowerCase();
+  return slug.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 export function findLinajeTxidBySlug(slug) {
