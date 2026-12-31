@@ -60,6 +60,7 @@ export const LINAJE_SLUG_INDEX = Object.freeze({
    'xochitl-ramirez': 'a58412e07a6c793679bdb85b62809458ad6af274a5cc145654e724e149d891fa',
    'yaqui-ramirez': 'cc622b59410b36530ff6e5c6764ebf7a9670a113b27999369c1c0db9b9e1104f',
    'monet-ramirez': 'c62655ed5b818d71b62b7744b1ff88d9b75f1b2d106aa1da489cb27f4a0cb646',
+   'tepozteco-ramirez': '121ba4ab8ee3fac865db97d62333d554e21b3075c5c0ca5a6fc0a2ee254bd0f5',
    'tlatoani-ramirez': '66bab118fd5047f392454af318b0b6da83b5e938b77b3f061831b2762466ceb8'
 });
 

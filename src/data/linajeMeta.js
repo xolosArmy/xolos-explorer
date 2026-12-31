@@ -3,6 +3,27 @@ const LINAJE_META_VERSION = '2026-03-27';
 // Metadata editorial local para enriquecer fichas narrativas.
 // Fuente de verdad on-chain: el OP_RETURN siempre manda.
 export const LINAJE_EDITORIAL_META = Object.freeze({
+  'tepozteco-ramirez': {
+    slug: 'tepozteco-ramirez',
+    txid: '121ba4ab8ee3fac865db97d62333d554e21b3075c5c0ca5a6fc0a2ee254bd0f5',
+    tokenId: '121ba4ab8ee3fac865db97d62333d554e21b3075c5c0ca5a6fc0a2ee254bd0f5',
+    title: 'Tepozteco Ramírez',
+    subtitle: 'Xoloitzcuintle macho de color bermejo, variedad sin pelo',
+    nombreCompleto: 'Tepozteco Ramírez',
+    afijo: 'Ramírez',
+    sexo: 'Macho',
+    color: 'Bermejo',
+    variedad: 'Sin pelo',
+    etapa: 'joven',
+    fechaNacimiento: '2025-04-17',
+    lugarNacimiento: 'Ciudad de México, México',
+    criador: 'Xolos Ramírez',
+    padre: '5bbf51e055b39ee1eaabcd828b4206b9b50fac69252af280c0b83f575c56b6a2', // Anubis Ramírez
+    madre: 'fb0f49f9b6c5b701c637afbe6c10088fe11b4689bdf7a3800e62ba1a192499ab', // Chontal Ramírez
+    nftLinaje: 'XOLOSNFT',
+    narrative: 'Tepozteco Ramírez nació el 17 de abril de 2025 en la Ciudad de México. Es hijo de Anubis Ramírez y Chontal Ramírez y fue criado por Xolos Ramírez.',
+    tags: ['linaje', 'tepozteco', 'xoloitzcuintle', 'macho', 'bermejo', 'sin-pelo'],
+  },
   'monet-ramirez': {
     slug: 'monet-ramirez',
     txid: 'c62655ed5b818d71b62b7744b1ff88d9b75f1b2d106aa1da489cb27f4a0cb646',
