@@ -3,6 +3,8 @@ const LINAGE_INDEX_VERSION = '2026-03-27';
 // Índice local persistente: slug -> txid.
 // Mantén este archivo en control de versiones para resolución estable.
 export const LINAJE_SLUG_INDEX = Object.freeze({
+  'kuyen-ramirez': 'bfc44f996f33170fe7eb49f654cfdf786745f51206af2ae5d4c412945466d1bf',
+  'chok-ramirez': '1cca30989d154edcf71a58dee673bbc85260e21bf7735263d2f321cc063a94c4',
   'tomate-ramirez': 'cc43d40fa21304cfde5271a2f897fc0deff14c4854fa2b8f9f58c5a0ab4b171a',
   'frida-ramirez': '70a3b2dbfcf0c4891a5c27a83b1b52cb0a920f10a1720c506ff1849ed2e9bfa4',
   'ikal-caliente': '415b0d971d78ccf465c8a0b99b74edee950e0bdbacc6a941cb8f44b1874867f4',
